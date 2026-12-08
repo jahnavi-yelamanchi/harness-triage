@@ -1,0 +1,213 @@
+{
+ "batch_id": "2026-W48-sg-rig-01",
+ "team": "Harness Data Ops",
+ "rig": "sg-rig-04",
+ "week": "2026-W49",
+ "baseline": {
+  "interventions_per_min": 4.2,
+  "success_rate": 0.62,
+  "autonomy": 0.77
+ },
+ "episodes": [
+  {
+   "id": "ep_0001",
+   "file": "ep_0001.csv",
+   "task": "bag groceries",
+   "model": "vla-ft-2026-11-30",
+   "operator": "op-jb-09",
+   "outcome": "success",
+   "interventions": [
+    [
+     3.76,
+     8.08
+    ],
+    [
+     12.5,
+     18.66
+    ]
+   ]
+  },
+  {
+   "id": "ep_0002",
+   "file": "ep_0002.csv",
+   "task": "bag groceries",
+   "model": "vla-ft-2026-11-30",
+   "operator": "op-jb-05",
+   "outcome": "success",
+   "interventions": [
+    [
+     2.64,
+     4.74
+    ]
+   ]
+  },
+  {
+   "id": "ep_0003",
+   "file": "ep_0003.csv",
+   "task": "make instant coffee",
+   "model": "vla-ft-2026-12-06",
+   "operator": "op-sf-10",
+   "outcome": "success",
+   "interventions": [
+    [
+     2.86,
+     6.56
+    ]
+   ]
+  },
+  {
+   "id": "ep_0004",
+   "file": "ep_0004.csv",
+   "task": "bag groceries",
+   "model": "vla-ft-2026-11-30",
+   "operator": "op-sf-01",
+   "outcome": "success",
+   "interventions": [
+    [
+     4.84,
+     9.24
+    ],
+    [
+     12.66,
+     16.66
+    ],
+    [
+     21.76,
+     23.76
+    ]
+   ]
+  },
+  {
+   "id": "ep_0005",
+   "file": "ep_0005.csv",
+   "task": "make instant coffee",
+   "model": "vla-ft-2026-11-30",
+   "operator": "op-jb-08",
+   "outcome": "success",
+   "interventions": [
+    [
+     4.48,
+     9.34
+    ]
+   ]
+  },
+  {
+   "id": "ep_0006",
+   "file": "ep_0006.csv",
+   "task": "make instant coffee",
+   "model": "vla-ft-2026-11-30",
+   "operator": "op-jb-11",
+   "outcome": "failure",
+   "interventions": [
+    [
+     4.76,
+     9.02
+    ],
+    [
+     17.98,
+     23.6
+    ]
+   ]
+  },
+  {
+   "id": "ep_0007",
+   "file": "ep_0007.csv",
+   "task": "make instant coffee",
+   "model": "vla-ft-2026-12-06",
+   "operator": "op-sf-19",
+   "outcome": "failure",
+   "interventions": [
+    [
+     4.14,
+     10.62
+    ],
+    [
+     17.3,
+     22.46
+    ]
+   ]
+  },
+  {
+   "id": "ep_0008",
+   "file": "ep_0008.csv",
+   "task": "bag groceries",
+   "model": "vla-ft-2026-11-30",
+   "operator": "op-sf-12",
+   "outcome": "success",
+   "interventions": [
+    [
+     3.3,
+     8.879
+    ]
+   ]
+  },
+  {
+   "id": "ep_0009",
+   "file": "ep_0009.csv",
+   "task": "make instant coffee",
+   "model": "vla-ft-2026-12-06",
+   "operator": "op-sf-14",
+   "outcome": "success",
+   "interventions": [
+    [
+     2.06,
+     5.42
+    ]
+   ]
+  },
+  {
+   "id": "ep_0010",
+   "file": "ep_0010.csv",
+   "task": "bag groceries",
+   "model": "vla-ft-2026-12-06",
+   "operator": "op-jb-24",
+   "outcome": "success",
+   "interventions": [
+    [
+     5.04,
+     7.46
+    ],
+    [
+     12.56,
+     18.06
+    ],
+    [
+     24.78,
+     28.08
+    ]
+   ]
+  },
+  {
+   "id": "ep_0011",
+   "file": "ep_0011.csv",
+   "task": "place battery in slot",
+   "model": "vla-ft-2026-12-06",
+   "operator": "op-sf-24",
+   "outcome": "success",
+   "interventions": [
+    [
+     3.86,
+     7.52
+    ],
+    [
+     16.36,
+     18.44
+    ]
+   ]
+  },
+  {
+   "id": "ep_0012",
+   "file": "ep_0012.csv",
+   "task": "place battery in slot",
+   "model": "vla-ft-2026-11-30",
+   "operator": "op-sf-08",
+   "outcome": "success",
+   "interventions": [
+    [
+     2.08,
+     6.6
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "harness-triage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "eval": "node eval/run.js",
+    "examples": "node eval/gen.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}

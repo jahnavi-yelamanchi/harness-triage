@@ -1,0 +1,143 @@
+{
+ "run": {
+  "node": "v22.13.1",
+  "platform": "darwin-arm64"
+ },
+ "results": {
+  "detection_recall": {
+   "value": 0.9805,
+   "gate": 0.95,
+   "pass": true
+  },
+  "detection_precision": {
+   "value": 1,
+   "gate": 0.95,
+   "pass": true
+  },
+  "clean_false_alarm_episode_rate": {
+   "value": 0,
+   "gate": 0.01,
+   "pass": true
+  },
+  "segmentation_match": {
+   "value": 1,
+   "gate": 0.99,
+   "pass": true
+  },
+  "episode_verdict_accuracy": {
+   "value": 0.9948,
+   "gate": 0.95,
+   "pass": true
+  },
+  "batch_decision_accuracy": {
+   "value": 1,
+   "gate": 0.95,
+   "pass": true
+  },
+  "repair_verify_pass": {
+   "value": 1,
+   "gate": 1,
+   "pass": true
+  },
+  "external_real_false_alarm_rate": {
+   "value": 0,
+   "gate": 0.05,
+   "pass": true
+  },
+  "external_real_injected_recall": {
+   "value": 0.9853,
+   "gate": 0.9,
+   "pass": true
+  },
+  "throughput_rows_per_s": {
+   "value": 243388,
+   "gate": 100000,
+   "pass": true
+  }
+ },
+ "detail": {
+  "by_fault": {
+   "joint_flatline": {
+    "tp": 47,
+    "fn": 6,
+    "fp": 0,
+    "recall": 0.887,
+    "precision": 1
+   },
+   "ts_gap": {
+    "tp": 42,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1,
+    "precision": 1
+   },
+   "no_label": {
+    "tp": 38,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1,
+    "precision": 1
+   },
+   "cam_freeze": {
+    "tp": 46,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1,
+    "precision": 1
+   },
+   "joint_limit": {
+    "tp": 39,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1,
+    "precision": 1
+   },
+   "cam_offset": {
+    "tp": 49,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1,
+    "precision": 1
+   },
+   "joint_spike": {
+    "tp": 27,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1,
+    "precision": 1
+   },
+   "log_mismatch": {
+    "tp": 14,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1,
+    "precision": 1
+   }
+  },
+  "counts": {
+   "batches": 50,
+   "episodes": 960,
+   "injected_faults": 308,
+   "clean_episodes": 240,
+   "segments_episodes": 762,
+   "repaired_episodes": 61,
+   "real_episodes_held_out": 40,
+   "real_injected": 136,
+   "real_injected_extra_findings": 0,
+   "real_injected_extra_by_type": {},
+   "real_injected_missed_by_type": {
+    "joint_flatline": 2
+   },
+   "throughput_rows": 299984,
+   "throughput_s": 1.23
+  },
+  "misses": [
+   "seed 2002 miss ep_0017|joint_flatline|right_wrist_angle",
+   "seed 2003 miss ep_0004|joint_flatline|left_wrist_rotate",
+   "seed 2005 miss ep_0021|joint_flatline|left_wrist_angle",
+   "seed 2006 miss ep_0001|joint_flatline|right_wrist_rotate",
+   "seed 3001 miss ep_0013|joint_flatline|right_wrist_angle",
+   "seed 3003 miss ep_0006|joint_flatline|left_wrist_angle"
+  ]
+ }
+}

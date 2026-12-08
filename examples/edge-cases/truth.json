@@ -1,0 +1,62 @@
+{
+ "episodes": {
+  "ep_100hz": {
+   "faults": [],
+   "segments": [
+    [
+     4.1905,
+     8.2202
+    ]
+   ],
+   "rows": 2000,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_takeover_at_start": {
+   "faults": [],
+   "segments": [
+    [
+     0,
+     3.7
+    ]
+   ],
+   "rows": 750,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_fully_autonomous": {
+   "faults": [],
+   "segments": [],
+   "rows": 1250,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_4s": {
+   "faults": [],
+   "segments": [],
+   "rows": 200,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_no_label": {
+   "faults": [
+    {
+     "type": "no_label",
+     "target": "-",
+     "action": "reject"
+    }
+   ],
+   "segments": [
+    [
+     3.5807,
+     7.0403
+    ]
+   ],
+   "rows": 750,
+   "gap": false,
+   "verdict": "reject"
+  }
+ },
+ "decision": "ship",
+ "kind": "edge"
+}

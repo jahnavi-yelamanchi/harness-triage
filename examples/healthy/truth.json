@@ -1,0 +1,183 @@
+{
+ "episodes": {
+  "ep_0001": {
+   "faults": [],
+   "segments": [
+    [
+     3.7602,
+     8.0799
+    ],
+    [
+     12.5002,
+     18.6596
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0002": {
+   "faults": [],
+   "segments": [
+    [
+     2.6398,
+     4.7399
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0003": {
+   "faults": [],
+   "segments": [
+    [
+     2.8601,
+     6.5601
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0004": {
+   "faults": [],
+   "segments": [
+    [
+     4.8399,
+     9.2399
+    ],
+    [
+     12.6598,
+     16.6602
+    ],
+    [
+     21.7597,
+     23.7599
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0005": {
+   "faults": [],
+   "segments": [
+    [
+     4.4801,
+     9.3396
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0006": {
+   "faults": [],
+   "segments": [
+    [
+     4.7603,
+     9.0196
+    ],
+    [
+     17.98,
+     23.6
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0007": {
+   "faults": [],
+   "segments": [
+    [
+     4.1398,
+     10.6204
+    ],
+    [
+     17.3,
+     22.4604
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0008": {
+   "faults": [],
+   "segments": [
+    [
+     3.2999,
+     8.8794
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0009": {
+   "faults": [],
+   "segments": [
+    [
+     2.0604,
+     5.42
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0010": {
+   "faults": [],
+   "segments": [
+    [
+     5.0404,
+     7.4603
+    ],
+    [
+     12.5597,
+     18.06
+    ],
+    [
+     24.7798,
+     28.0797
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0011": {
+   "faults": [],
+   "segments": [
+    [
+     3.8599,
+     7.5203
+    ],
+    [
+     16.3598,
+     18.44
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0012": {
+   "faults": [],
+   "segments": [
+    [
+     2.0802,
+     6.6001
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  }
+ },
+ "decision": "ship",
+ "kind": "clean",
+ "systemic": null
+}

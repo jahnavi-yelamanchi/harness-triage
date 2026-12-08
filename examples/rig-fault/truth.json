@@ -1,0 +1,283 @@
+{
+ "episodes": {
+  "ep_0001": {
+   "faults": [],
+   "segments": [
+    [
+     4.4999,
+     9.6801
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0002": {
+   "faults": [],
+   "segments": [
+    [
+     3.8399,
+     10.18
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0003": {
+   "faults": [
+    {
+     "type": "cam_freeze",
+     "target": "right_wrist",
+     "action": "reject"
+    }
+   ],
+   "segments": [
+    [
+     2.5999,
+     5.1802
+    ],
+    [
+     11.2399,
+     16.2004
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "reject"
+  },
+  "ep_0004": {
+   "faults": [
+    {
+     "type": "cam_offset",
+     "target": "left_wrist",
+     "action": "repair"
+    }
+   ],
+   "segments": [
+    [
+     3.1594,
+     7.1999
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "repair"
+  },
+  "ep_0005": {
+   "faults": [
+    {
+     "type": "cam_freeze",
+     "target": "right_wrist",
+     "action": "reject"
+    }
+   ],
+   "segments": [
+    [
+     2.1603,
+     4.2003
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "reject"
+  },
+  "ep_0006": {
+   "faults": [],
+   "segments": [
+    [
+     4.9995,
+     10.8199
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0007": {
+   "faults": [
+    {
+     "type": "cam_freeze",
+     "target": "right_wrist",
+     "action": "reject"
+    }
+   ],
+   "segments": [
+    [
+     4.02,
+     7.8599
+    ],
+    [
+     16.3,
+     18.4398
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "reject"
+  },
+  "ep_0008": {
+   "faults": [
+    {
+     "type": "cam_freeze",
+     "target": "right_wrist",
+     "action": "reject"
+    }
+   ],
+   "segments": [
+    [
+     5.0397,
+     11.6606
+    ],
+    [
+     15.8398,
+     22.5602
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "reject"
+  },
+  "ep_0009": {
+   "faults": [
+    {
+     "type": "cam_freeze",
+     "target": "right_wrist",
+     "action": "reject"
+    }
+   ],
+   "segments": [
+    [
+     3.3204,
+     8.8201
+    ],
+    [
+     11.9003,
+     15.2803
+    ],
+    [
+     19.8403,
+     22.8403
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "reject"
+  },
+  "ep_0010": {
+   "faults": [],
+   "segments": [
+    [
+     3.519,
+     5.7007
+    ],
+    [
+     13.8199,
+     17.6997
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0011": {
+   "faults": [
+    {
+     "type": "cam_freeze",
+     "target": "right_wrist",
+     "action": "reject"
+    }
+   ],
+   "segments": [
+    [
+     2.8002,
+     5.3198
+    ],
+    [
+     11.56,
+     18.4596
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "reject"
+  },
+  "ep_0012": {
+   "faults": [
+    {
+     "type": "cam_freeze",
+     "target": "right_wrist",
+     "action": "reject"
+    }
+   ],
+   "segments": [
+    [
+     5.6199,
+     11.4399
+    ],
+    [
+     17.8596,
+     20.7194
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "reject"
+  },
+  "ep_0013": {
+   "faults": [],
+   "segments": [
+    [
+     4.4193,
+     10.7996
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0014": {
+   "faults": [],
+   "segments": [
+    [
+     5.3602,
+     9.3796
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  },
+  "ep_0015": {
+   "faults": [
+    {
+     "type": "cam_freeze",
+     "target": "right_wrist",
+     "action": "reject"
+    }
+   ],
+   "segments": [
+    [
+     5.88,
+     12.66
+    ]
+   ],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "reject"
+  },
+  "ep_0016": {
+   "faults": [],
+   "segments": [],
+   "rows": 1500,
+   "gap": false,
+   "verdict": "accept"
+  }
+ },
+ "decision": "hold",
+ "kind": "systemic",
+ "systemic": {
+  "type": "cam_freeze",
+  "target": "right_wrist"
+ }
+}
