@@ -1,0 +1,13 @@
+{
+  "_note": "Set 2026-12-07 before the first eval run. Do not edit to make a run pass.",
+  "detection_recall": 0.95,
+  "detection_precision": 0.95,
+  "clean_false_alarm_episode_rate": 0.01,
+  "segmentation_match": 0.99,
+  "episode_verdict_accuracy": 0.95,
+  "batch_decision_accuracy": 0.95,
+  "repair_verify_pass": 1.0,
+  "external_real_false_alarm_rate": 0.05,
+  "external_real_injected_recall": 0.90,
+  "throughput_rows_per_s": 100000
+}
