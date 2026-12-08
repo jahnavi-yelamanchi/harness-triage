@@ -1,7 +1,7 @@
 {
  "batch_id": "2026-W48-sg-rig-01",
  "team": "Harness Data Ops",
- "rig": "sg-rig-04",
+ "rig": "sg-rig-01",
  "week": "2026-W49",
  "baseline": {
   "interventions_per_min": 4.2,
@@ -12,18 +12,18 @@
   {
    "id": "ep_0001",
    "file": "ep_0001.csv",
-   "task": "bag groceries",
-   "model": "vla-ft-2026-11-30",
+   "task": "make instant coffee",
+   "model": "vla-ft-2026-12-06",
    "operator": "op-jb-09",
    "outcome": "success",
    "interventions": [
     [
-     3.76,
-     8.08
+     3.14,
+     8.2
     ],
     [
-     12.5,
-     18.66
+     13.88,
+     18.18
     ]
    ]
   },

@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - run: npm run eval
+  lerobot-export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: astral-sh/setup-uv@v5
+      - run: uvx --with pyarrow --with pandas --with huggingface_hub python tools/lerobot_export.py lerobot/aloha_static_coffee --episodes 0:3 --outcome success --out batch
+      - run: node cli.js batch -o case.json
+      - run: node -e "const c=require('./case.json'); if (c.stages.length !== 8) process.exit(1)"

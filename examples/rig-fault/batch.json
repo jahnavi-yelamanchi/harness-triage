@@ -1,7 +1,7 @@
 {
  "batch_id": "2026-W49-sf-rig-03",
  "team": "Harness Data Ops",
- "rig": "sg-rig-02",
+ "rig": "sf-rig-03",
  "week": "2026-W49",
  "baseline": {
   "interventions_per_min": 4.2,
@@ -12,14 +12,18 @@
   {
    "id": "ep_0001",
    "file": "ep_0001.csv",
-   "task": "place battery in slot",
-   "model": "vla-ft-2026-12-06",
+   "task": "make instant coffee",
+   "model": "vla-ft-2026-11-30",
    "operator": "op-sf-20",
    "outcome": "success",
    "interventions": [
     [
-     4.5,
-     9.68
+     5.16,
+     9.1
+    ],
+    [
+     15.88,
+     21.06
     ]
    ]
   },
@@ -136,76 +140,60 @@
   {
    "id": "ep_0009",
    "file": "ep_0009.csv",
-   "task": "make instant coffee",
-   "model": "vla-ft-2026-12-06",
-   "operator": "op-sg-16",
-   "outcome": "success",
+   "task": "place battery in slot",
+   "model": "vla-ft-2026-11-30",
+   "operator": "op-jb-14",
+   "outcome": "failure",
    "interventions": [
     [
-     3.32,
-     8.82
-    ],
-    [
-     11.9,
-     15.28
-    ],
-    [
-     19.84,
-     22.84
+     3.46,
+     10.359
     ]
    ]
   },
   {
    "id": "ep_0010",
    "file": "ep_0010.csv",
-   "task": "place battery in slot",
+   "task": "make instant coffee",
    "model": "vla-ft-2026-12-06",
-   "operator": "op-sf-07",
-   "outcome": "failure",
+   "operator": "op-jb-05",
+   "outcome": "success",
    "interventions": [
     [
-     3.519,
-     5.701
+     3.64,
+     5.94
     ],
     [
-     13.82,
-     17.7
+     12.46,
+     18.94
     ]
    ]
   },
   {
    "id": "ep_0011",
    "file": "ep_0011.csv",
-   "task": "bag groceries",
+   "task": "make instant coffee",
    "model": "vla-ft-2026-11-30",
    "operator": "op-sf-11",
-   "outcome": "failure",
+   "outcome": null,
    "interventions": [
     [
-     2.8,
-     5.32
-    ],
-    [
-     11.56,
-     18.46
+     4.8,
+     11.12
     ]
    ]
   },
   {
    "id": "ep_0012",
    "file": "ep_0012.csv",
-   "task": "make instant coffee",
-   "model": "vla-ft-2026-11-30",
+   "task": "place battery in slot",
+   "model": "vla-ft-2026-12-06",
    "operator": "op-sg-23",
    "outcome": "success",
    "interventions": [
     [
-     5.62,
-     11.44
-    ],
-    [
-     17.86,
-     20.719
+     2.7,
+     5.76
     ]
    ]
   },

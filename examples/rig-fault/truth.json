@@ -4,8 +4,12 @@
    "faults": [],
    "segments": [
     [
-     4.4999,
-     9.6801
+     5.1599,
+     9.1001
+    ],
+    [
+     15.8798,
+     21.0603
     ]
    ],
    "rows": 1500,
@@ -117,13 +121,7 @@
    "verdict": "reject"
   },
   "ep_0008": {
-   "faults": [
-    {
-     "type": "cam_freeze",
-     "target": "right_wrist",
-     "action": "reject"
-    }
-   ],
+   "faults": [],
    "segments": [
     [
      5.0397,
@@ -136,7 +134,7 @@
    ],
    "rows": 1500,
    "gap": false,
-   "verdict": "reject"
+   "verdict": "accept"
   },
   "ep_0009": {
    "faults": [
@@ -148,16 +146,8 @@
    ],
    "segments": [
     [
-     3.3204,
-     8.8201
-    ],
-    [
-     11.9003,
-     15.2803
-    ],
-    [
-     19.8403,
-     22.8403
+     3.4601,
+     10.3594
     ]
    ],
    "rows": 1500,
@@ -168,12 +158,12 @@
    "faults": [],
    "segments": [
     [
-     3.519,
-     5.7007
+     3.6397,
+     5.9397
     ],
     [
-     13.8199,
-     17.6997
+     12.4599,
+     18.9398
     ]
    ],
    "rows": 1500,
@@ -186,16 +176,17 @@
      "type": "cam_freeze",
      "target": "right_wrist",
      "action": "reject"
+    },
+    {
+     "type": "no_label",
+     "target": "-",
+     "action": "reject"
     }
    ],
    "segments": [
     [
-     2.8002,
-     5.3198
-    ],
-    [
-     11.56,
-     18.4596
+     4.7999,
+     11.1199
     ]
    ],
    "rows": 1500,
@@ -212,12 +203,8 @@
    ],
    "segments": [
     [
-     5.6199,
-     11.4399
-    ],
-    [
-     17.8596,
-     20.7194
+     2.7001,
+     5.7599
     ]
    ],
    "rows": 1500,
@@ -267,11 +254,17 @@
    "verdict": "reject"
   },
   "ep_0016": {
-   "faults": [],
+   "faults": [
+    {
+     "type": "cam_freeze",
+     "target": "right_wrist",
+     "action": "reject"
+    }
+   ],
    "segments": [],
    "rows": 1500,
    "gap": false,
-   "verdict": "accept"
+   "verdict": "reject"
   }
  },
  "decision": "hold",

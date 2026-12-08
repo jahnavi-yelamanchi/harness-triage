@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Triage: decide which robot rollouts go into fine-tuning</title>
+<meta name="description" content="Drop a week of human-in-the-loop robot rollouts. See which episodes have bad telemetry, repair what can be repaired, sign off, and export the training manifest. Runs in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>Harness Triage</h1>
+  <p class="lede">Check a week of human-in-the-loop robot rollouts and decide which ones go into the fine-tuning set.</p>
+</header>
+
+<main>
+  <section id="start">
+    <label class="drop" id="drop">
+      <input type="file" id="files" multiple accept=".zip,.csv,.json">
+      <span class="drop-icon" aria-hidden="true">↑</span>
+      <strong>Drop a rollout batch</strong>
+      <span class="muted">a .zip, or batch.json with its episode CSVs</span>
+      <small class="muted">Runs in your browser. Nothing is uploaded.</small>
+    </label>
+
+    <h2 class="label">Or try an example</h2>
+    <div class="examples">
+      <div class="example">
+        <div><strong>Camera keeps freezing</strong><span class="muted">16 episodes · one rig's wrist camera drops out</span></div>
+        <div class="actions"><button type="button" data-example="rig-fault">Open</button><a href="examples/rig-fault.zip" download>.zip</a><a href="examples/rig-fault/batch.json" download="batch.json">batch.json</a></div>
+      </div>
+      <div class="example">
+        <div><strong>Healthy week</strong><span class="muted">12 episodes · nothing wrong</span></div>
+        <div class="actions"><button type="button" data-example="healthy">Open</button><a href="examples/healthy.zip" download>.zip</a><a href="examples/healthy/batch.json" download="batch.json">batch.json</a></div>
+      </div>
+      <div class="example">
+        <div><strong>Edge cases</strong><span class="muted">100 Hz log · takeover at t=0 · 4 s episode · missing label</span></div>
+        <div class="actions"><button type="button" data-example="edge-cases">Open</button><a href="examples/edge-cases.zip" download>.zip</a><a href="examples/edge-cases/batch.json" download="batch.json">batch.json</a></div>
+      </div>
+    </div>
+
+    <details class="options">
+      <summary>What goes in a batch?</summary>
+      <p class="muted small">One CSV per episode at the control rate: <code>t, source</code> (<code>policy</code> or <code>human</code>), <code>cam_&lt;name&gt;_t</code> (timestamp of the newest frame), <code>q_&lt;joint&gt;</code> (measured) and <code>a_&lt;joint&gt;</code> (commanded). <code>batch.json</code> holds the operator console log: task, model, outcome and takeover times. CSVs alone work too; label and log checks are then skipped.</p>
+      <p class="muted small">Batch mode: <code>node cli.js batch.zip -o case.json</code></p>
+    </details>
+    <details class="options" id="historyBox" hidden>
+      <summary>Past cases on this device</summary>
+      <ul id="history" class="history"></ul>
+    </details>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="results" hidden>
+    <div class="toolbar">
+      <span id="batchName" class="muted"></span>
+      <span><button type="button" id="again">Open another batch</button></span>
+    </div>
+    <ol class="chips" id="chips" aria-label="Pipeline stages"></ol>
+    <div class="verdict" id="verdict" role="status"></div>
+
+    <div class="card signoff" id="signoff">
+      <h2>Sign-off</h2>
+      <p class="muted small" id="proposal"></p>
+      <form id="signForm">
+        <fieldset class="choice"><legend class="sr">Decision</legend>
+          <label><input type="radio" name="decision" value="ship"> Ship to fine-tuning set</label>
+          <label><input type="radio" name="decision" value="hold"> Hold and send to rig team</label>
+        </fieldset>
+        <div class="row">
+          <label>Your name <input id="by" required autocomplete="name"></label>
+          <label class="grow">Reason <input id="reason" placeholder="Needed if you override"></label>
+        </div>
+        <button type="submit" class="primary">Sign off</button>
+        <span id="signErr" class="bad small" role="alert"></span>
+      </form>
+      <div id="signed" hidden></div>
+    </div>
+
+    <div class="split">
+      <div class="card list-card">
+        <h2 class="label">Episodes</h2>
+        <div class="scroll"><table id="eps"><thead><tr><th>Episode</th><th>Verdict</th><th>Problem</th><th class="num">Takeovers</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card detail" id="detail">
+        <h2 id="dTitle"></h2>
+        <p id="dCause" class="cause"></p>
+        <p id="dMsg" class="muted small"></p>
+        <canvas id="plot" aria-label="Signal around the problem"></canvas>
+        <p class="legendline small muted"><span class="sw human"></span> human control <span class="sw fault"></span> problem window <span class="sw line1"></span> measured <span class="sw line2"></span> commanded / reference</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="label">This week by model</h2>
+      <div class="scroll"><table id="models"><thead><tr><th>Model</th><th class="num">Episodes</th><th class="num">Success</th><th class="num">Takeovers / policy-min</th><th class="num">Autonomy</th><th class="num">Recovery clips</th></tr></thead><tbody></tbody></table></div>
+      <p class="muted small" id="baseline"></p>
+    </div>
+
+    <div class="card" id="after" hidden>
+      <h2 class="label">Result</h2>
+      <ul id="verifyList" class="checks"></ul>
+      <pre id="ticket" hidden></pre>
+      <div class="actions wrap">
+        <button type="button" id="dlCase" class="primary">Export case.json</button>
+        <button type="button" id="dlManifest">Download manifest</button>
+        <button type="button" id="copyReport">Copy report</button>
+      </div>
+    </div>
+
+    <details class="more">
+      <summary>Raw case (audit trail)</summary>
+      <pre id="raw"></pre>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p id="evalFooter"></p>
+  <p>Built by Jahnavi Yelamanchi · <a href="https://github.com/jahnavi-yelamanchi">github.com/jahnavi-yelamanchi</a> · Independent project, not affiliated with any robotics company.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

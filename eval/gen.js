@@ -127,7 +127,7 @@ export function makeEpisode(r, { id, rate = 50, dur = r.u(20, 40), faults = [], 
 // kind: clean | scattered | systemic | heavy
 export function makeBatch(seed, { kind = 'scattered', episodes = 24, rate = 50, dur, id, systemic } = {}) {
   const r = rng(seed);
-  const rig = `${r.pick(['sf', 'sg'])}-rig-${String(r.i(1, 6)).padStart(2, '0')}`;
+  const rig = id?.match(/s[fg]-rig-\d+/)?.[0] ?? `${r.pick(['sf', 'sg'])}-rig-${String(r.i(1, 6)).padStart(2, '0')}`;
   const batch = { batch_id: id || `2026-W${r.i(40, 50)}-${rig}-s${seed}`, team: 'Harness Data Ops', rig, week: '2026-W49',
     baseline: { interventions_per_min: 4.2, success_rate: 0.62, autonomy: 0.77 }, episodes: [] };
   const sys = kind !== 'systemic' ? null : systemic || r.pick([{ type: 'cam_freeze', target: r.pick(CAMS) }, { type: 'cam_offset', target: r.pick(CAMS) },

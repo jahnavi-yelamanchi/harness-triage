@@ -18,6 +18,9 @@ export const TH = {
   systemicFrac: 0.25, systemicMin: 3, rejectFracHold: 0.2,
 };
 
+export const LABEL = { ts_gap: 'Telemetry gap', cam_freeze: 'Camera froze', cam_offset: 'Camera clock offset', joint_flatline: 'Encoder stuck',
+  joint_spike: 'Encoder glitch', joint_limit: 'Joint past its limit', log_mismatch: 'Takeover log mismatch', no_label: 'No outcome label', schema: 'Unreadable file' };
+
 // rad; gripper is normalised 0..1 in ALOHA/LeRobot data.
 export const LIMITS = {
   waist: [-3.14, 3.14], shoulder: [-1.88, 1.99], elbow: [-2.15, 1.6],
@@ -166,10 +169,10 @@ export function decideBatch(eps) { // eps: [{id, verdict, findings}]
   const systemic = Object.entries(counts).filter(([k, c]) => !k.startsWith('no_label') && !k.startsWith('log_mismatch') && c >= TH.systemicMin && c / n >= TH.systemicFrac)
     .map(([k, c]) => ({ fault: k, episodes: c }));
   const reasons = [];
-  if (systemic.length) reasons.push(...systemic.map(s => `${s.fault.replace(':-', '').replace(':', ' on ')} in ${s.episodes}/${n} episodes: likely a rig problem, not one bad take`));
-  if (n && rejected / n > TH.rejectFracHold) reasons.push(`${rejected}/${n} episodes rejected (over ${TH.rejectFracHold * 100}%)`);
+  if (systemic.length) reasons.push(...systemic.map(s => { const [k, tg] = s.fault.split(':'); return `${LABEL[k]}${tg !== '-' ? ` (${tg})` : ''} in ${s.episodes} of ${n} episodes: likely a rig problem, not one bad take`; }));
+  if (n && rejected / n > TH.rejectFracHold) reasons.push(`${rejected} of ${n} episodes rejected (limit ${TH.rejectFracHold * 100}%)`);
   const decision = reasons.length ? 'hold' : 'ship';
-  return { decision, rejected, total: n, systemic, reasons: reasons.length ? reasons : [`${n - rejected}/${n} episodes usable, no rig-level fault`] };
+  return { decision, rejected, total: n, systemic, reasons: reasons.length ? reasons : [`${n - rejected} of ${n} episodes usable, no rig-level fault`] };
 }
 
 // ---- act: apply repairs, build the training manifest (or the escalation ticket) ----
@@ -203,8 +206,12 @@ export function buildManifest(batch, eps, decision) { // eps: [{id, meta, verdic
 
 export function ticket(batch, dec, eps) {
   if (dec.decision === 'ship') return null;
-  const lines = [`Batch ${batch.batch_id} held: not added to the fine-tuning set.`, ...dec.reasons.map(r => `- ${r}`)];
-  for (const s of dec.systemic) lines.push(`  affected: ${eps.filter(e => e.findings.some(x => `${x.check}:${x.target}` === s.fault)).map(e => e.id).join(', ')}`);
+  const lines = [`Batch ${batch.batch_id} held: not added to the fine-tuning set.`];
+  dec.reasons.forEach((r, i) => {
+    lines.push(`- ${r}`);
+    const s = dec.systemic[i];
+    if (s) lines.push(`  affected: ${eps.filter(e => e.findings.some(x => `${x.check}:${x.target}` === s.fault)).map(e => e.id).join(', ')}`);
+  });
   lines.push(`Rig: ${batch.rig || 'unknown'}. Please check the rig and re-collect.`);
   return lines.join('\n');
 }
